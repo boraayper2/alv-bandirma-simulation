@@ -1,0 +1,249 @@
+{
+ "_aciklama": "Single-crane subset of recorded_operation_batches.json (calls handled by one mobile harbour crane), used for Tables 2-4 of the article. Same fields; mixed_average is the berth average of the single-crane combined calls ('seferler' = number of calls).",
+ "loading": {
+  "No5": [
+   {
+    "teu": 54,
+    "time_hours": 2.8166666666666664,
+    "flexterm_alv_s": 6135.0
+   },
+   {
+    "teu": 79,
+    "time_hours": 5.783333333333333,
+    "flexterm_alv_s": 8975.0
+   },
+   {
+    "teu": 71,
+    "time_hours": 4.716666666666667,
+    "flexterm_alv_s": 8066.0
+   },
+   {
+    "teu": 10,
+    "time_hours": 0.5,
+    "flexterm_alv_s": 1137.0
+   },
+   {
+    "teu": 57,
+    "time_hours": 3.5,
+    "flexterm_alv_s": 6475.0
+   }
+  ],
+  "No6": [
+   {
+    "teu": 63,
+    "time_hours": 2.4,
+    "flexterm_alv_s": 6222.0
+   },
+   {
+    "teu": 53,
+    "time_hours": 2.0833333333333335,
+    "flexterm_alv_s": 5235.0
+   },
+   {
+    "teu": 28,
+    "time_hours": 1.0,
+    "flexterm_alv_s": 2766.0
+   },
+   {
+    "teu": 84,
+    "time_hours": 6.216666666666667,
+    "flexterm_alv_s": 8297.0
+   },
+   {
+    "teu": 82,
+    "time_hours": 4.3,
+    "flexterm_alv_s": 8099.0
+   },
+   {
+    "teu": 73,
+    "time_hours": 3.8833333333333333,
+    "flexterm_alv_s": 7211.0
+   }
+  ],
+  "No7": [
+   {
+    "teu": 56,
+    "time_hours": 2.5833333333333335,
+    "flexterm_alv_s": 6362.0
+   },
+   {
+    "teu": 55,
+    "time_hours": 1.8333333333333335,
+    "flexterm_alv_s": 6248.0
+   },
+   {
+    "teu": 50,
+    "time_hours": 2.4333333333333336,
+    "flexterm_alv_s": 5680.0
+   },
+   {
+    "teu": 24,
+    "time_hours": 1.5,
+    "flexterm_alv_s": 2727.0
+   },
+   {
+    "teu": 68,
+    "time_hours": 3.7666666666666666,
+    "flexterm_alv_s": 7725.0
+   },
+   {
+    "teu": 72,
+    "time_hours": 2.7333333333333334,
+    "flexterm_alv_s": 8179.0
+   },
+   {
+    "teu": 83,
+    "time_hours": 5.5,
+    "flexterm_alv_s": 9429.0
+   },
+   {
+    "teu": 75,
+    "time_hours": 3.9833333333333334,
+    "flexterm_alv_s": 8520.0
+   },
+   {
+    "teu": 78,
+    "time_hours": 3.5,
+    "flexterm_alv_s": 8861.0
+   },
+   {
+    "teu": 72,
+    "time_hours": 3.5833333333333335,
+    "flexterm_alv_s": 8179.0
+   },
+   {
+    "teu": 77,
+    "time_hours": 2.9,
+    "flexterm_alv_s": 8747.0
+   },
+   {
+    "teu": 67,
+    "time_hours": 2.7,
+    "flexterm_alv_s": 7611.0
+   }
+  ],
+  "No8": [
+   {
+    "teu": 50,
+    "time_hours": 2.0833333333333335,
+    "flexterm_alv_s": 6706.0
+   },
+   {
+    "teu": 46,
+    "time_hours": 2.533333333333333,
+    "flexterm_alv_s": 6170.0
+   },
+   {
+    "teu": 86,
+    "time_hours": 4.45,
+    "flexterm_alv_s": 11534.0
+   },
+   {
+    "teu": 63,
+    "time_hours": 3.716666666666667,
+    "flexterm_alv_s": 8449.0
+   },
+   {
+    "teu": 72,
+    "time_hours": 4.25,
+    "flexterm_alv_s": 9656.0
+   },
+   {
+    "teu": 77,
+    "time_hours": 3.9166666666666665,
+    "flexterm_alv_s": 10327.0
+   }
+  ]
+ },
+ "discharge": {
+  "No5": [
+   {
+    "teu": 126,
+    "time_hours": 3.6833333333333336,
+    "flexterm_alv_s": 15698.0
+   },
+   {
+    "teu": 67,
+    "time_hours": 2.183333333333333,
+    "flexterm_alv_s": 8326.0
+   },
+   {
+    "teu": 100,
+    "time_hours": 2.783333333333333,
+    "flexterm_alv_s": 12449.0
+   }
+  ],
+  "No6": [
+   {
+    "teu": 150,
+    "time_hours": 4.733333333333333,
+    "flexterm_alv_s": 19435.0
+   },
+   {
+    "teu": 150,
+    "time_hours": 6.316666666666666,
+    "flexterm_alv_s": 19435.0
+   },
+   {
+    "teu": 150,
+    "time_hours": 4.916666666666667,
+    "flexterm_alv_s": 19435.0
+   }
+  ],
+  "No7": [
+   {
+    "teu": 94,
+    "time_hours": 3.8,
+    "flexterm_alv_s": 9771.0
+   },
+   {
+    "teu": 150,
+    "time_hours": 2.966666666666667,
+    "flexterm_alv_s": 15614.0
+   },
+   {
+    "teu": 150,
+    "time_hours": 5.883333333333333,
+    "flexterm_alv_s": 15614.0
+   },
+   {
+    "teu": 84,
+    "time_hours": 2.0,
+    "flexterm_alv_s": 8727.0
+   }
+  ],
+  "No8": [
+   {
+    "teu": 100,
+    "time_hours": 2.85,
+    "flexterm_alv_s": 6857.0
+   }
+  ]
+ },
+ "mixed_average": {
+  "No5": {
+   "load_teu": 104,
+   "discharge_teu": 39,
+   "time_hours": 8.21,
+   "seferler": 3
+  },
+  "No6": {
+   "load_teu": 63,
+   "discharge_teu": 81,
+   "time_hours": 6.92,
+   "seferler": 13
+  },
+  "No7": {
+   "load_teu": 57,
+   "discharge_teu": 88,
+   "time_hours": 6.11,
+   "seferler": 8
+  },
+  "No8": {
+   "load_teu": 86,
+   "discharge_teu": 93,
+   "time_hours": 9.28,
+   "seferler": 5
+  }
+ }
+}

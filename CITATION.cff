@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below."
+title: "ALV Bandirma simulation: code and data for the impact assessment of automated lifting vehicles"
+type: software
+authors:
+  - family-names: Ayper
+    given-names: Bora
+    affiliation: "Bandirma Onyedi Eylül University"
+version: 1.0.0
+license: MIT
+preferred-citation:
+  type: article
+  title: "Impact Assessment of Automated Lifting Vehicle (ALV) on Traditional Container Handling Operations"
+  authors:
+    - family-names: Ayper
+      given-names: Bora
+  status: submitted

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+results/
+simulation/simulation_json_results/
+simulation/tez_yontemi_sonuclari.json
+simulation/tek_vinc_sonuclari.json
+yard_optimization/tablo6_*.json
+data/raw_port_records.xls

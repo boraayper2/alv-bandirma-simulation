@@ -1,0 +1,424 @@
+{
+  "loading": {
+    "No5": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 6.0,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 40.0,
+        "unload_time": 20.0,
+        "num_containers": 54,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 216.777778,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "40",
+          "v_empty": "8.33",
+          "v_loaded": "6.0"
+        },
+        {
+          "name": "3",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "4",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    },
+    "No6": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 6.0,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 40.0,
+        "unload_time": 20.0,
+        "num_containers": 64,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 188.365535,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "14",
+          "v_empty": "8.33",
+          "v_loaded": "6.0"
+        },
+        {
+          "name": "3",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    },
+    "No7": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 6.0,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 40.0,
+        "unload_time": 20.0,
+        "num_containers": 64,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 183.44086,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "40",
+          "v_empty": "8.33",
+          "v_loaded": "6.0"
+        },
+        {
+          "name": "3",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "4",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    },
+    "No8": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 6.0,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 40.0,
+        "unload_time": 20.0,
+        "num_containers": 65,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 199.461929,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "22",
+          "v_empty": "8.33",
+          "v_loaded": "6.0"
+        },
+        {
+          "name": "3",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "4",
+          "distance": "98",
+          "v_empty": "8.33",
+          "v_loaded": "6.0"
+        },
+        {
+          "name": "5",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    }
+  },
+  "discharge": {
+    "No5": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 8.33,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 20.0,
+        "unload_time": 10.0,
+        "num_containers": 97,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 122.25256,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "80",
+          "v_empty": "8.33",
+          "v_loaded": "8.33"
+        },
+        {
+          "name": "3",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "4",
+          "distance": "65",
+          "v_empty": "8.33",
+          "v_loaded": "8.33"
+        },
+        {
+          "name": "5",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "Seg",
+          "distance": "38",
+          "v_empty": "8.33",
+          "v_loaded": "8.33"
+        },
+        {
+          "name": "Seg",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "Seg",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    },
+    "No6": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 8.33,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 20.0,
+        "unload_time": 10.0,
+        "num_containers": 150,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 133.12,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "3",
+          "distance": "220",
+          "v_empty": "8.33",
+          "v_loaded": "8.33"
+        },
+        {
+          "name": "4",
+          "distance": "30",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    },
+    "No7": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 8.33,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 20.0,
+        "unload_time": 10.0,
+        "num_containers": 126,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 114.878981,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "142",
+          "v_empty": "8.33",
+          "v_loaded": "8.33"
+        },
+        {
+          "name": "3",
+          "distance": "12",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "Seg",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    },
+    "No8": {
+      "forklift": {
+        "max_speed_empty": 8.33,
+        "max_speed_loaded": 8.33,
+        "acc_empty": 0.64,
+        "acc_loaded": 0.64,
+        "dec_empty": 1.55,
+        "dec_loaded": 1.55,
+        "load_time": 20.0,
+        "unload_time": 10.0,
+        "num_containers": 100,
+        "kinematics": "flexsim"
+      },
+      "battery": {
+        "enabled": true,
+        "battery_work_time_min": 45.0,
+        "battery_charge_time_min": 6.0,
+        "num_chargers": 1
+      },
+      "crane": {
+        "crane_lift_time": 105.84,
+        "buffer_size": 2
+      },
+      "segments": [
+        {
+          "name": "1",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        },
+        {
+          "name": "2",
+          "distance": "14",
+          "v_empty": "8.33",
+          "v_loaded": "8.33"
+        },
+        {
+          "name": "3",
+          "distance": "18",
+          "v_empty": "2.5",
+          "v_loaded": "2.5"
+        }
+      ]
+    }
+  }
+}

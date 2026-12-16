@@ -1,0 +1,8 @@
+# Tested with Python 3.12 on Windows 11
+simpy==4.1.1
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.10.8
+PyQt5==5.15.11        # imported by simulation/Sim23.py (interactive GUI); no window is opened by reproduce.py
+# Optional: only needed to rebuild the single-crane subset from the raw port records (not published)
+# xlrd==2.0.2
