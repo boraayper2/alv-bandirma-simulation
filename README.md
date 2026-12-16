@@ -9,8 +9,7 @@ numerical result of the article from the published data:
 | Tables 2–4: ALV utilization rate (URALV) per berth and scenario, single-crane calls | `simulation/tek_vinc_hesap.py` | `*_uralv_single_crane.csv` |
 | Section 7.1: comparison with the FlexTerm results of the doctoral thesis, all calls | `simulation/tez_yontemi_karsilastirma.py` | `thesis_comparison_all_calls.csv` |
 | Table 6: optimum yard layout per angle interval | `yard_optimization/tez_parametreleri_tablo6.py` | `table6_yard_ground_slots_per_block.csv` |
-| Tables 7–9: fuel, energy and emissions of the conventional system vs. ALV | `reproduce.py` (`energy()`) | `energy_tables_7_to_9.csv` |
-| Workload-based energy and emissions per TEU, TtW and WtW (not yet in the article) | `energy/energy_model.py` | `energy_by_operation.csv`, `energy_by_berth.csv` |
+| Tables 7–9 and A.1: fuel, energy and emissions per TEU, conventional system vs. ALV, TtW and WtW | `energy/energy_model.py` | `energy_by_operation.csv`, `energy_by_berth.csv` |
 
 DOI of the archived release: *to be added (Zenodo)*.
 
@@ -100,19 +99,18 @@ slower handling, travel speed); the changes are defined in
   container count is an integer step function of the layout, the search keeps, for each
   angle interval, the highest count that survives perturbations of 2 cm in *a* and *x*
   and ±0.01° in α.
-- **Energy (Tables 7–9)** uses the mean of the berth averages over all recorded calls
-  (3.29 h loading, 3.70 h unloading, 8.57 h combined).
+- **Energy (Tables 7–9, A.1)** uses all recorded calls (101.15 h loading, 46.15 h unloading)
+  and the four berth-average combined calls (34.28 h); see the energy model below.
 - **Braking on the last segment.** When an ALV stops at the end of a route, the model
   adds the full braking time of that segment even if the braking distance is longer than
   the segment. In 39 of 128 berth–scenario routes this happens on the last segment; it
   makes the model slightly conservative (ALV busy time 1.6–2.9% above FlexTerm in
   Scenario 1).
 
-## Workload-based energy model
+## Energy model (Section 10, Tables 7–9 and A.1)
 
-Tables 7–9 of the article multiply a constant ALV power (90.77 kW) by the whole recorded
-operation time. `energy/energy_model.py` instead takes the ALV energy from the simulated
-work of each recorded call:
+The ALV draws power only while it works, so `energy/energy_model.py` takes the ALV energy
+from the simulated work of each recorded call rather than from the whole operation time:
 
 ```
 E_battery = P_ALV · B + P_idle · (n_ALV · T − B)        E_grid = E_battery / η_charge

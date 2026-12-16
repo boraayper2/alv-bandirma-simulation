@@ -1,7 +1,7 @@
 """Reproduce the numerical results of the article from the published data.
 
-    python reproduce.py            # Tables 2-4, thesis comparison, Tables 7-9, Table 6,
-                                   # and the workload-based energy model (energy/)
+    python reproduce.py            # Tables 2-4, thesis comparison, Tables 7-9 and A.1
+                                   # (energy model in energy/), Table 6
     python reproduce.py --no-yard  # skip the yard search (Table 6), which takes a few minutes
 
 Results are written to results/ as CSV files and compared with the values printed in
@@ -75,35 +75,29 @@ def thesis_comparison() -> None:
 
 
 def energy() -> None:
-    data = json.loads((SIM / "recorded_operation_batches.json").read_text(encoding="utf-8"))
-    hours = {op: round(statistics.mean(statistics.mean(c["time_hours"] for c in calls)
-                                       for calls in data[op].values()), 2)
-             for op in ("loading", "discharge")}
-    hours["mixed"] = round(statistics.mean(m["time_hours"] for m in data["mixed_average"].values()), 2)
-    truck, loaded, empty = 5.66, 15.16, 12.00          # L/h
-    kwh_per_l, co2_per_l, p_alv = 10.56, 2.659, 90.77  # kWh/L, kgCO2e/L, kW
-    fuel = {"loading": round(2 * truck * hours["loading"], 2) + round(loaded * hours["loading"], 2),
-            "discharge": round(2 * truck * hours["discharge"], 2) + round(empty * hours["discharge"], 2),
-            "mixed": round(2 * truck * hours["mixed"], 2) + round(loaded * hours["mixed"] / 2, 2)
-            + round(empty * hours["mixed"] / 2, 2)}
-    want = {"loading": (3.29, 87.12, 919.99, 231.65, 298.63), "discharge": (3.70, 86.28, 911.12, 229.42, 335.85),
-            "mixed": (8.57, 213.39, 2253.40, 567.40, 777.90)}
-    rows = []
-    for op, (h, f, e, c, a) in want.items():
-        got = (hours[op], round(fuel[op], 2), round(fuel[op] * kwh_per_l, 2), round(fuel[op] * co2_per_l, 2),
-               round(p_alv * hours[op], 2))
-        rows.append([op, *got, f"{got[2] / got[4]:.2f}"])
-        for name, g, w in zip(("hours", "fuel_L", "diesel_kWh", "kgCO2e", "alv_kWh"), got, (h, f, e, c, a)):
-            check(f"energy {op} {name}", g, w, 0.0051)
-    write_csv("energy_tables_7_to_9.csv",
-              ["operation", "hours", "fuel_L", "diesel_kWh", "diesel_kgCO2e", "alv_kWh", "reduction_factor"], rows)
-    print("Tables 7-9: energy and emissions written")
-
-
-def energy_workload() -> None:
-    """Workload-based energy model; reported, not checked (it is not yet in the article)."""
+    """Tables 7-9 and Appendix A: workload-based energy model (energy/energy_model.py)."""
     run(ROOT / "energy" / "energy_model.py")
-    print("Workload-based energy: results/energy_by_operation.csv, results/energy_by_berth.csv")
+    read = lambda name: list(csv.DictReader((OUT / name).open(encoding="utf-8")))
+    ops = {(r["operation"], r["case"]): r for r in read("energy_by_operation.csv")}
+    for op, want in EXP["tables_7_to_9"].items():
+        v = ops[(op, "value")]
+        teu = float(v["teu"])
+        got = {k: float(v[k]) for k in want if k in v}
+        got["diesel_ttw_kg_per_teu"] = float(v["diesel_ttw_kg"]) / teu
+        got["diesel_wtw_kg_per_teu"] = float(v["diesel_wtw_kg"]) / teu
+        got["alv_wtw_kg_per_teu"] = float(v["alv_wtw_kg"]) / teu
+        for case in ("low", "high"):
+            got[f"energy_ratio_ttw_{case}"] = float(ops[(op, case)]["energy_ratio_ttw"])
+            got[f"emission_ratio_wtw_{case}"] = float(ops[(op, case)]["emission_ratio_wtw"])
+        for k, w in want.items():
+            check(f"Tables 7-9 {op} {k}", got[k], w, 0.0051)
+    berths = {(r["operation"], r["berth"]): r for r in read("energy_by_berth.csv")}
+    for want in EXP["table_a1"]:
+        r = berths[(want["operation"], want["berth"])]
+        for k, w in want.items():
+            if k not in ("operation", "berth"):
+                check(f"Table A.1 {want['operation']} berth {want['berth']} {k}", float(r[k]), w, 0.0051)
+    print("Tables 7-9 and A.1: results/energy_by_operation.csv, results/energy_by_berth.csv")
 
 
 def table_6() -> None:
@@ -122,7 +116,6 @@ if __name__ == "__main__":
     thesis_comparison()   # also writes tez_yontemi_sonuclari.json, read by tek_vinc_hesap.py
     tables_2_to_4()
     energy()
-    energy_workload()
     if "--no-yard" not in sys.argv:
         table_6()
     print()
