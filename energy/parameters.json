@@ -1,7 +1,7 @@
 {
  "_description": "Inputs of the workload-based energy model (energy/energy_model.py). Each value carries its source; values marked 'assumption' have no published source and are varied in the low/high cases.",
  "alv": {
-  "power_kw": {"value": 90.77, "source": "Article Section 10.2: Kalmar electric reach stacker 587 kWh / 7.5 h = 78.27 kW (lifting) plus Kalmar TX12 electric terminal tractor 150 kWh / 12 h = 12.5 kW (driving)"},
+  "power_kw": {"value": 87.6, "source": "Article Section 10.2: Kalmar electric reach stacker 587 kWh / 7.5 h = 78.27 kW (lifting; 7.5 h heavy-duty operating time is a conservative assumption) plus Kalmar TX12 electric terminal tractor 112 kWh / 12 h = 9.33 kW (driving)"},
   "idle_power_kw": {"value": 0.0, "low": 0.0, "high": 5.0, "source": "assumption: power drawn while the ALV waits; not given by the manufacturer"},
   "charging_efficiency": {"value": 0.90, "low": 0.95, "high": 0.85, "source": "assumption: grid-to-battery efficiency; typical range for lithium-ion vehicle charging"}
  },

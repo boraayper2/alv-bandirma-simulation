@@ -180,20 +180,20 @@
    "diesel_kwh": 28284.45,
    "diesel_kwh_per_teu": 14.59,
    "diesel_ttw_kg": 7122.99,
-   "alv_battery_kwh": 5680.05,
-   "alv_battery_kwh_per_teu": 2.93,
-   "energy_ratio_ttw": 4.98,
-   "emission_ratio_wtw": 2.92,
+   "alv_battery_kwh": 5481.68,
+   "alv_battery_kwh_per_teu": 2.83,
+   "energy_ratio_ttw": 5.16,
+   "emission_ratio_wtw": 3.02,
    "calls": 31,
    "teu": 1938.0,
    "calls_needing_2_alv": 0,
    "diesel_ttw_kg_per_teu": 3.68,
    "diesel_wtw_kg_per_teu": 4.54,
-   "alv_wtw_kg_per_teu": 1.56,
-   "energy_ratio_ttw_low": 4.18,
-   "emission_ratio_wtw_low": 2.31,
-   "energy_ratio_ttw_high": 5.64,
-   "emission_ratio_wtw_high": 3.74
+   "alv_wtw_kg_per_teu": 1.5,
+   "energy_ratio_ttw_low": 4.33,
+   "emission_ratio_wtw_low": 2.39,
+   "energy_ratio_ttw_high": 5.84,
+   "emission_ratio_wtw_high": 3.88
   },
   "discharge": {
    "hours": 46.15,
@@ -202,20 +202,20 @@
    "diesel_kwh": 11364.86,
    "diesel_kwh_per_teu": 7.73,
    "diesel_ttw_kg": 2862.06,
-   "alv_battery_kwh": 4329.13,
-   "alv_battery_kwh_per_teu": 2.94,
-   "energy_ratio_ttw": 2.63,
-   "emission_ratio_wtw": 1.54,
+   "alv_battery_kwh": 4177.94,
+   "alv_battery_kwh_per_teu": 2.84,
+   "energy_ratio_ttw": 2.72,
+   "emission_ratio_wtw": 1.59,
    "calls": 12,
    "teu": 1471.0,
    "calls_needing_2_alv": 8,
    "diesel_ttw_kg_per_teu": 1.95,
    "diesel_wtw_kg_per_teu": 2.4,
-   "alv_wtw_kg_per_teu": 1.56,
-   "energy_ratio_ttw_low": 2.51,
-   "emission_ratio_wtw_low": 1.39,
-   "energy_ratio_ttw_high": 3.38,
-   "emission_ratio_wtw_high": 2.24
+   "alv_wtw_kg_per_teu": 1.51,
+   "energy_ratio_ttw_low": 2.6,
+   "emission_ratio_wtw_low": 1.44,
+   "energy_ratio_ttw_high": 3.5,
+   "emission_ratio_wtw_high": 2.32
   },
   "mixed": {
    "hours": 34.28,
@@ -224,20 +224,20 @@
    "diesel_kwh": 9013.72,
    "diesel_kwh_per_teu": 11.37,
    "diesel_ttw_kg": 2269.96,
-   "alv_battery_kwh": 2271.03,
-   "alv_battery_kwh_per_teu": 2.86,
-   "energy_ratio_ttw": 3.97,
-   "emission_ratio_wtw": 2.32,
+   "alv_battery_kwh": 2191.72,
+   "alv_battery_kwh_per_teu": 2.76,
+   "energy_ratio_ttw": 4.11,
+   "emission_ratio_wtw": 2.41,
    "calls": 4,
    "teu": 793.0,
    "calls_needing_2_alv": 0,
    "diesel_ttw_kg_per_teu": 2.86,
    "diesel_wtw_kg_per_teu": 3.53,
-   "alv_wtw_kg_per_teu": 1.52,
-   "energy_ratio_ttw_low": 3.59,
-   "emission_ratio_wtw_low": 1.99,
-   "energy_ratio_ttw_high": 4.78,
-   "emission_ratio_wtw_high": 3.17
+   "alv_wtw_kg_per_teu": 1.47,
+   "energy_ratio_ttw_low": 3.72,
+   "emission_ratio_wtw_low": 2.06,
+   "energy_ratio_ttw_high": 4.95,
+   "emission_ratio_wtw_high": 3.29
   }
  },
  "table_a1": [
@@ -247,9 +247,9 @@
    "calls": 6,
    "workload_pct": 54.06,
    "diesel_kwh_per_teu": 16.51,
-   "alv_battery_kwh_per_teu": 2.9,
-   "energy_ratio_ttw": 5.7,
-   "emission_ratio_wtw": 3.34
+   "alv_battery_kwh_per_teu": 2.8,
+   "energy_ratio_ttw": 5.9,
+   "emission_ratio_wtw": 3.46
   },
   {
    "operation": "loading",
@@ -257,9 +257,9 @@
    "calls": 6,
    "workload_pct": 53.53,
    "diesel_kwh_per_teu": 14.52,
-   "alv_battery_kwh_per_teu": 2.52,
-   "energy_ratio_ttw": 5.75,
-   "emission_ratio_wtw": 3.37
+   "alv_battery_kwh_per_teu": 2.43,
+   "energy_ratio_ttw": 5.96,
+   "emission_ratio_wtw": 3.49
   },
   {
    "operation": "loading",
@@ -267,9 +267,9 @@
    "calls": 13,
    "workload_pct": 64.93,
    "diesel_kwh_per_teu": 13.76,
-   "alv_battery_kwh_per_teu": 2.9,
-   "energy_ratio_ttw": 4.74,
-   "emission_ratio_wtw": 2.78
+   "alv_battery_kwh_per_teu": 2.8,
+   "energy_ratio_ttw": 4.92,
+   "emission_ratio_wtw": 2.88
   },
   {
    "operation": "loading",
@@ -277,9 +277,9 @@
    "calls": 6,
    "workload_pct": 70.89,
    "diesel_kwh_per_teu": 14.87,
-   "alv_battery_kwh_per_teu": 3.42,
-   "energy_ratio_ttw": 4.35,
-   "emission_ratio_wtw": 2.54
+   "alv_battery_kwh_per_teu": 3.3,
+   "energy_ratio_ttw": 4.5,
+   "emission_ratio_wtw": 2.64
   },
   {
    "operation": "discharge",
@@ -287,9 +287,9 @@
    "calls": 3,
    "workload_pct": 119.88,
    "diesel_kwh_per_teu": 7.27,
-   "alv_battery_kwh_per_teu": 3.21,
-   "energy_ratio_ttw": 2.26,
-   "emission_ratio_wtw": 1.32
+   "alv_battery_kwh_per_teu": 3.1,
+   "energy_ratio_ttw": 2.35,
+   "emission_ratio_wtw": 1.37
   },
   {
    "operation": "discharge",
@@ -297,9 +297,9 @@
    "calls": 3,
    "workload_pct": 104.59,
    "diesel_kwh_per_teu": 8.74,
-   "alv_battery_kwh_per_teu": 3.37,
-   "energy_ratio_ttw": 2.59,
-   "emission_ratio_wtw": 1.52
+   "alv_battery_kwh_per_teu": 3.25,
+   "energy_ratio_ttw": 2.69,
+   "emission_ratio_wtw": 1.57
   },
   {
    "operation": "discharge",
@@ -307,9 +307,9 @@
    "calls": 5,
    "workload_pct": 99.96,
    "diesel_kwh_per_teu": 7.33,
-   "alv_battery_kwh_per_teu": 2.7,
-   "energy_ratio_ttw": 2.71,
-   "emission_ratio_wtw": 1.59
+   "alv_battery_kwh_per_teu": 2.61,
+   "energy_ratio_ttw": 2.81,
+   "emission_ratio_wtw": 1.65
   },
   {
    "operation": "discharge",
@@ -317,9 +317,9 @@
    "calls": 1,
    "workload_pct": 68.38,
    "diesel_kwh_per_teu": 7.02,
-   "alv_battery_kwh_per_teu": 1.77,
-   "energy_ratio_ttw": 3.97,
-   "emission_ratio_wtw": 2.32
+   "alv_battery_kwh_per_teu": 1.71,
+   "energy_ratio_ttw": 4.11,
+   "emission_ratio_wtw": 2.41
   },
   {
    "operation": "mixed",
@@ -327,9 +327,9 @@
    "calls": 1,
    "workload_pct": 93.1,
    "diesel_kwh_per_teu": 9.58,
-   "alv_battery_kwh_per_teu": 3.08,
-   "energy_ratio_ttw": 3.11,
-   "emission_ratio_wtw": 1.82
+   "alv_battery_kwh_per_teu": 2.97,
+   "energy_ratio_ttw": 3.22,
+   "emission_ratio_wtw": 1.89
   },
   {
    "operation": "mixed",
@@ -337,9 +337,9 @@
    "calls": 1,
    "workload_pct": 67.31,
    "diesel_kwh_per_teu": 12.89,
-   "alv_battery_kwh_per_teu": 2.99,
-   "energy_ratio_ttw": 4.3,
-   "emission_ratio_wtw": 2.52
+   "alv_battery_kwh_per_teu": 2.89,
+   "energy_ratio_ttw": 4.46,
+   "emission_ratio_wtw": 2.61
   },
   {
    "operation": "mixed",
@@ -347,9 +347,9 @@
    "calls": 1,
    "workload_pct": 75.58,
    "diesel_kwh_per_teu": 10.69,
-   "alv_battery_kwh_per_teu": 2.79,
-   "energy_ratio_ttw": 3.83,
-   "emission_ratio_wtw": 2.24
+   "alv_battery_kwh_per_teu": 2.69,
+   "energy_ratio_ttw": 3.97,
+   "emission_ratio_wtw": 2.33
   },
   {
    "operation": "mixed",
@@ -357,9 +357,9 @@
    "calls": 1,
    "workload_pct": 54.0,
    "diesel_kwh_per_teu": 13.53,
-   "alv_battery_kwh_per_teu": 2.52,
-   "energy_ratio_ttw": 5.36,
-   "emission_ratio_wtw": 3.14
+   "alv_battery_kwh_per_teu": 2.43,
+   "energy_ratio_ttw": 5.56,
+   "emission_ratio_wtw": 3.25
   }
  ]
 }

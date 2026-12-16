@@ -11,7 +11,7 @@ numerical result of the article from the published data:
 | Table 6: optimum yard layout per angle interval | `yard_optimization/tez_parametreleri_tablo6.py` | `table6_yard_ground_slots_per_block.csv` |
 | Tables 7–9 and A.1: fuel, energy and emissions per TEU, conventional system vs. ALV, TtW and WtW | `energy/energy_model.py` | `energy_by_operation.csv`, `energy_by_berth.csv` |
 
-Archived release v1.0.0: [doi:10.5281/zenodo.25277698](https://doi.org/10.5281/zenodo.25277698).
+Archived on Zenodo (all versions): [doi:10.5281/zenodo.25277697](https://doi.org/10.5281/zenodo.25277697). Release v1.0.1 uses the 112 kWh battery of the Kalmar TX12 tractor (v1.0.0 used 150 kWh).
 
 ## Quick start
 
@@ -125,7 +125,7 @@ that bound the ratios. Inputs and sources (`energy/parameters.json`):
 
 | Input | Value | Source |
 |---|---|---|
-| ALV power while working | 90.77 kW | Article Section 10.2 (Kalmar reach stacker and TX12 tractor) |
+| ALV power while working | 87.60 kW | Article Section 10.2 (Kalmar reach stacker 587 kWh / 7.5 h, conservative; TX12 tractor 112 kWh / 12 h) |
 | ALV idle power | 0 (0–5) kW | assumption |
 | Charging efficiency | 0.90 (0.85–0.95) | assumption |
 | Truck / stacker fuel use | 5.66 / 15.16 / 12.0 L/h (ranges 5.5–5.83, 12.0–18.33) | Article Section 10.1 |
