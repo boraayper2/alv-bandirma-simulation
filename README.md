@@ -11,7 +11,7 @@ numerical result of the article from the published data:
 | Table 6: optimum yard layout per angle interval | `yard_optimization/tez_parametreleri_tablo6.py` | `table6_yard_ground_slots_per_block.csv` |
 | Tables 7–9 and A.1: fuel, energy and emissions per TEU, conventional system vs. ALV, TtW and WtW | `energy/energy_model.py` | `energy_by_operation.csv`, `energy_by_berth.csv` |
 
-DOI of the archived release: *to be added (Zenodo)*.
+Archived release v1.0.0: [doi:10.5281/zenodo.25277698](https://doi.org/10.5281/zenodo.25277698).
 
 ## Quick start
 

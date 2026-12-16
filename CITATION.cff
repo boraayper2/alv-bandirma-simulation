@@ -7,6 +7,8 @@ authors:
     given-names: Bora
     affiliation: "Bandirma Onyedi Eylül University"
 version: 1.0.0
+doi: 10.5281/zenodo.25277698
+repository-code: "https://github.com/boraayper2/alv-bandirma-simulation"
 license: MIT
 preferred-citation:
   type: article
