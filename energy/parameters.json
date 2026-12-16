@@ -1,0 +1,21 @@
+{
+ "_description": "Inputs of the workload-based energy model (energy/energy_model.py). Each value carries its source; values marked 'assumption' have no published source and are varied in the low/high cases.",
+ "alv": {
+  "power_kw": {"value": 90.77, "source": "Article Section 10.2: Kalmar electric reach stacker 587 kWh / 7.5 h = 78.27 kW (lifting) plus Kalmar TX12 electric terminal tractor 150 kWh / 12 h = 12.5 kW (driving)"},
+  "idle_power_kw": {"value": 0.0, "low": 0.0, "high": 5.0, "source": "assumption: power drawn while the ALV waits; not given by the manufacturer"},
+  "charging_efficiency": {"value": 0.90, "low": 0.95, "high": 0.85, "source": "assumption: grid-to-battery efficiency; typical range for lithium-ion vehicle charging"}
+ },
+ "conventional": {
+  "truck_l_per_h": {"value": 5.66, "low": 5.5, "high": 5.83, "source": "Article Section 10.1: port operators in Bandirma and Gemlik"},
+  "loaded_stacker_l_per_h": {"value": 15.16, "low": 12.0, "high": 18.33, "source": "Article Section 10.1"},
+  "empty_stacker_l_per_h": {"value": 12.0, "low": 12.0, "high": 18.33, "source": "Article Section 10.1"},
+  "trucks": {"value": 2, "source": "Article Section 10.1: two trucks per operation"},
+  "stacker_share_in_combined": {"value": 0.5, "source": "Article Section 10.1: each stacker active for half of a combined operation"}
+ },
+ "factors": {
+  "diesel_kwh_per_l": {"value": 10.56, "source": "Article [24]: lower heating value of diesel"},
+  "diesel_ttw_kgco2e_per_l": {"value": 2.65937, "source": "UK DESNZ/DEFRA GHG conversion factors 2023, Scope 1, Diesel (100% mineral diesel), litres"},
+  "diesel_wtt_kgco2e_per_l": {"value": 0.62409, "source": "UK DESNZ/DEFRA GHG conversion factors 2023, Scope 3 WTT-fuels, Diesel (100% mineral diesel), litres"},
+  "grid_kgco2e_per_kwh": {"value": 0.478, "low": 0.445, "high": 0.478, "source": "ETKB-EVCED-FRM-042, Turkiye electricity consumption point emission factors 2022 (published 06.12.2024): distribution-connected 0.478, transmission-connected 0.445 tCO2e/MWh"}
+ }
+}

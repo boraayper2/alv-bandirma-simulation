@@ -1,6 +1,7 @@
 """Reproduce the numerical results of the article from the published data.
 
-    python reproduce.py            # Tables 2-4, thesis comparison, Tables 7-9, Table 6
+    python reproduce.py            # Tables 2-4, thesis comparison, Tables 7-9, Table 6,
+                                   # and the workload-based energy model (energy/)
     python reproduce.py --no-yard  # skip the yard search (Table 6), which takes a few minutes
 
 Results are written to results/ as CSV files and compared with the values printed in
@@ -99,6 +100,12 @@ def energy() -> None:
     print("Tables 7-9: energy and emissions written")
 
 
+def energy_workload() -> None:
+    """Workload-based energy model; reported, not checked (it is not yet in the article)."""
+    run(ROOT / "energy" / "energy_model.py")
+    print("Workload-based energy: results/energy_by_operation.csv, results/energy_by_berth.csv")
+
+
 def table_6() -> None:
     run(YARD / "tez_parametreleri_tablo6.py", "200", "4.2")
     res = json.loads((YARD / "tablo6_Lf200_D4.2.json").read_text(encoding="utf-8"))
@@ -115,6 +122,7 @@ if __name__ == "__main__":
     thesis_comparison()   # also writes tez_yontemi_sonuclari.json, read by tek_vinc_hesap.py
     tables_2_to_4()
     energy()
+    energy_workload()
     if "--no-yard" not in sys.argv:
         table_6()
     print()

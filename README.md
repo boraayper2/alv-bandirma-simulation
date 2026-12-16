@@ -10,6 +10,7 @@ numerical result of the article from the published data:
 | Section 7.1: comparison with the FlexTerm results of the doctoral thesis, all calls | `simulation/tez_yontemi_karsilastirma.py` | `thesis_comparison_all_calls.csv` |
 | Table 6: optimum yard layout per angle interval | `yard_optimization/tez_parametreleri_tablo6.py` | `table6_yard_ground_slots_per_block.csv` |
 | Tables 7–9: fuel, energy and emissions of the conventional system vs. ALV | `reproduce.py` (`energy()`) | `energy_tables_7_to_9.csv` |
+| Workload-based energy and emissions per TEU, TtW and WtW (not yet in the article) | `energy/energy_model.py` | `energy_by_operation.csv`, `energy_by_berth.csv` |
 
 DOI of the archived release: *to be added (Zenodo)*.
 
@@ -44,6 +45,9 @@ yard_optimization/
 expected/
   article_tables.json              values printed in the article (Tables 2-4 and 6)
   thesis_printed_uralv.json        values printed in the doctoral thesis (Tables 8.1-8.3)
+energy/
+  energy_model.py                  ALV energy from the simulated work of each call; conventional fuel; TtW and WtW
+  parameters.json                  energy inputs, each with its source
 reproduce.py                       runs everything and checks it against the article
 ```
 
@@ -103,6 +107,32 @@ slower handling, travel speed); the changes are defined in
   the segment. In 39 of 128 berth–scenario routes this happens on the last segment; it
   makes the model slightly conservative (ALV busy time 1.6–2.9% above FlexTerm in
   Scenario 1).
+
+## Workload-based energy model
+
+Tables 7–9 of the article multiply a constant ALV power (90.77 kW) by the whole recorded
+operation time. `energy/energy_model.py` instead takes the ALV energy from the simulated
+work of each recorded call:
+
+```
+E_battery = P_ALV · B + P_idle · (n_ALV · T − B)        E_grid = E_battery / η_charge
+```
+
+where *B* is the ALV busy time of the call (pick-up, set-down, laden and empty travel,
+Scenario 1), *T* the recorded net operation time and *n_ALV* = ⌈*B*/*T*⌉ the number of ALVs
+the call needs. Because the energy follows the work, it does not depend on how the work
+is shared between ALVs. The conventional system keeps the article's method. Results are
+given per TEU, tank-to-wheel and well-to-wheel, for central inputs and for low/high cases
+that bound the ratios. Inputs and sources (`energy/parameters.json`):
+
+| Input | Value | Source |
+|---|---|---|
+| ALV power while working | 90.77 kW | Article Section 10.2 (Kalmar reach stacker and TX12 tractor) |
+| ALV idle power | 0 (0–5) kW | assumption |
+| Charging efficiency | 0.90 (0.85–0.95) | assumption |
+| Truck / stacker fuel use | 5.66 / 15.16 / 12.0 L/h (ranges 5.5–5.83, 12.0–18.33) | Article Section 10.1 |
+| Diesel TtW / WTT | 2.659 / 0.624 kg CO2e/L | UK DESNZ/DEFRA conversion factors 2023, diesel (100% mineral) |
+| Grid emission factor | 0.478 (0.445–0.478) kg CO2e/kWh | Türkiye ETKB consumption point factors 2022 (distribution / transmission) |
 
 ## Licence and citation
 
