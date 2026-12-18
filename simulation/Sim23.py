@@ -31,6 +31,7 @@ import json
 from enum import Enum
 
 import simpy
+from route_motion import exit_caps, segment_phases, segment_time
 from PyQt5.QtWidgets import (
     QComboBox,
     QApplication, QWidget, QVBoxLayout, QHBoxLayout, QFormLayout,
@@ -42,7 +43,6 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtGui import QColor
 
-from sim_animation import AnimationWidget
 
 # ============================================================
 # MODEL
@@ -206,45 +206,8 @@ class Forklift:
                 "dec": self.params["dec_empty"]}
 
     def compute_segment_time(self, distance, v_in, v_allowed, v_out_target, acc, dec):
-        if self.params.get("kinematics", "anticipate") == "flexsim":
-            return self.compute_segment_time_flexsim(distance, v_in, v_allowed, v_out_target, acc, dec)
-        distance = max(float(distance), 0.0)
-        v_in = max(float(v_in), 0.0)
-        v_allowed = max(float(v_allowed), 0.0)
-        v_out_target = max(float(v_out_target), 0.0)
-        acc = max(float(acc), 1e-9)
-        dec = max(float(dec), 1e-9)
-
-        if distance <= 0:
-            return 0.0, v_in
-
-        vp2 = (
-            2.0 * distance * acc * dec
-            + dec * v_in ** 2
-            + acc * v_out_target ** 2
-        ) / (acc + dec)
-
-        v_peak_reachable = math.sqrt(max(vp2, 0.0))
-        v_peak = min(v_peak_reachable, v_allowed)
-        v_out_eff = min(v_out_target, v_peak)
-
-        d_acc = max((v_peak ** 2 - v_in ** 2) / (2.0 * acc), 0.0)
-        d_dec_needed = max((v_peak ** 2 - v_out_eff ** 2) / (2.0 * dec), 0.0)
-        d_const = max(distance - d_acc - d_dec_needed, 0.0)
-
-        t_acc = max((v_peak - v_in) / acc, 0.0)
-        t_dec = max((v_peak - v_out_eff) / dec, 0.0)
-        t_const = d_const / v_peak if v_peak > 1e-9 else 0.0
-
-        total_t = t_acc + t_const + t_dec
-
-        d_remaining_for_dec = max(distance - d_acc - d_const, 0.0)
-        if d_dec_needed <= d_remaining_for_dec + 1e-9:
-            v_end = v_out_eff
-        else:
-            v_end = math.sqrt(max(v_peak ** 2 - 2.0 * dec * d_remaining_for_dec, 0.0))
-
-        return total_t, v_end
+        """v_out_target is the planned boundary cap, not the next posted limit."""
+        return segment_time(distance, v_in, v_allowed, v_out_target, acc, dec)
 
     @staticmethod
     def _edge_speed_change(distance, v_in, v_limit, acc, dec):
@@ -264,7 +227,7 @@ class Forklift:
         return distance / v_limit, v_limit
 
     def compute_segment_time_flexsim(self, distance, v_in, v_allowed, v_out_target, acc, dec):
-        """FlexSim/FlexTerm ag gezgini kinematigi.
+        """Single-edge diagnostic for legacy FlexTerm comparisons. No route look-ahead.
 
         Hiz siniri degisince hiz, yeni segmente GIRDIKTEN sonra degismeye baslar (onceden
         frenleme yok). Yalniz rotanin sonundaki durus (v_out_target = 0) onceden planlanir.
@@ -279,6 +242,10 @@ class Forklift:
         if v_out_target > 1e-9:
             return self._edge_speed_change(distance, v_in, v_allowed, acc, dec)
 
+        # An isolated final segment cannot borrow braking distance from earlier ones.
+        if v_in * v_in > 2.0 * dec * distance + 1e-10:
+            v_end = math.sqrt(v_in * v_in - 2.0 * dec * distance)
+            return 2.0 * distance / (v_in + v_end), v_end
         # son segment: varista durulacak
         t, v, d = 0.0, v_in, distance
         if v > v_allowed:
@@ -319,6 +286,7 @@ class Forklift:
 
     def travel_route(self, route, loaded):
         motion = self.get_motion_params(loaded)
+        caps = exit_caps(route, loaded, motion, self.params.get("kinematics", "anticipate"))
         travel_state = VehicleState.LADEN_TRAVEL if loaded else VehicleState.EMPTY_TRAVEL
         self.set_state(travel_state)
 
@@ -334,65 +302,31 @@ class Forklift:
             self._notify()
 
             current_limit = min(seg.speed_limit(loaded), motion["max_speed"])
-            next_limit = (
-                min(route[local_i + 1].speed_limit(loaded), motion["max_speed"])
-                if local_i < len(route) - 1 else 0.0
-            )
-            t, v_end = self.compute_segment_time(
-                seg.distance, self.speed, current_limit, next_limit,
-                motion["acc"], motion["dec"]
-            )
+            args = (seg.distance, self.speed, current_limit, caps[local_i],
+                    motion["acc"], motion["dec"])
+            t, v_end = self.compute_segment_time(*args)
             self.log(
                 f"{seg.name} | {'LOADED' if loaded else 'EMPTY'} | "
                 f"dist={seg.distance:.1f}m | v_in={self.speed:.2f}m/s | "
-                f"limit={current_limit:.2f}m/s | next_limit={next_limit:.2f}m/s | "
+                f"limit={current_limit:.2f}m/s | exit_cap={caps[local_i]:.2f}m/s | "
                 f"v_end={v_end:.2f}m/s | t={t:.2f}s"
             )
-
             if self.anim_callback is not None:
-                _v_in = self.speed
-                _v_end = v_end
-                _acc = motion["acc"]
-                _dec = motion["dec"]
-
-                vp2 = (
-                              2.0 * seg.distance * _acc * _dec
-                              + _dec * _v_in ** 2
-                              + _acc * _v_end ** 2
-                      ) / (_acc + _dec)
-                _v_peak = min(math.sqrt(max(vp2, 0.0)), current_limit)
-
-                t_acc = max((_v_peak - _v_in) / _acc, 0.0)
-                t_dec = max((_v_peak - _v_end) / _dec, 0.0)
-                t_const = max(t - t_acc - t_dec, 0.0)
-
-                def _instant_speed(elapsed, t_acc=t_acc, t_const=t_const,
-                                   v_in=_v_in, v_peak=_v_peak, v_end=_v_end,
-                                   acc=_acc, dec=_dec):
-                    if elapsed <= t_acc:
-                        return v_in + acc * elapsed
-                    elif elapsed <= t_acc + t_const:
-                        return v_peak
-                    else:
-                        return max(v_peak - dec * (elapsed - t_acc - t_const), 0.0)
-
-                steps = max(6, int(t / 0.4))
-                dt_step = t / steps
-                elapsed = 0.0
-                for _ in range(steps):
-                    yield self.env.timeout(dt_step)
-                    elapsed += dt_step
-                    self.segment_frac = min(elapsed / t, 1.0)
-                    self.speed = _instant_speed(elapsed)
-                    self._notify()
-
-                self.speed = v_end
-                self.segment_frac = 1.0
-                self._notify()
+                covered = 0.0
+                for duration, start, end in segment_phases(*args):
+                    steps = max(1, math.ceil(duration / 0.4))
+                    for step in range(1, steps + 1):
+                        yield self.env.timeout(duration / steps)
+                        self.speed = start + (end - start) * step / steps
+                        elapsed = duration * step / steps
+                        distance = covered + (start + self.speed) * elapsed / 2
+                        self.segment_frac = min(distance / seg.distance, 1.0)
+                        self._notify()
+                    covered += (start + end) * duration / 2
             else:
                 yield self.env.timeout(t)
-                self.speed = v_end
-                self.segment_frac = 1.0
+            self.speed = v_end
+            self.segment_frac = 1.0
 
             self.consume_work_time(t)
             if loaded:
@@ -400,14 +334,15 @@ class Forklift:
             else:
                 self.distance_empty += seg.distance
 
-            if self.work_time_remaining <= 0:
-                self.speed = 0.0
+            # Do not reset a moving ALV to zero at an intermediate boundary.
+            if self.work_time_remaining <= 0 and self.speed == 0.0:
                 self.current_segment = -1
                 self._notify()
                 yield self.env.process(self.charge_if_needed())
                 self.set_state(travel_state)
 
-        self.speed = 0.0
+        if self.speed > 1e-7:
+            raise ValueError("Route ended before the ALV could stop")
         self.current_segment = -1
         self._notify()
 
@@ -590,10 +525,7 @@ def run_headless(params, route_to_crane, battery_enabled, num_chargers,
         crane._fl_done_time = env.now
     env.process(_wait_end())
 
-    try:
-        env.run()
-    except Exception:
-        pass
+    env.run()
 
     return forklift.get_statistics(), crane.get_statistics()
 
@@ -837,6 +769,7 @@ class SimulatorWindow(QWidget):
         self.btn_skip_anim.clicked.connect(self._skip_animation)
         ctrl.addWidget(self.btn_skip_anim)
 
+        from sim_animation import AnimationWidget
         self.anim_widget = AnimationWidget()
         layout.addLayout(ctrl)
         layout.addWidget(self.anim_widget, 1)

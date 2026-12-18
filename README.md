@@ -1,17 +1,22 @@
 # ALV Bandirma simulation
 
 Code and data for the article *Impact Assessment of Automated Lifting Vehicle (ALV) on
-Traditional Container Handling Operations* (B. Ayper). The repository reproduces every
-numerical result of the article from the published data:
+Traditional Container Handling Operations* (B. Ayper). This release reproduces the following results from the anonymized inputs.
 
 | Article result | Produced by | Output in `results/` |
 |---|---|---|
-| Tables 2–4: ALV utilization rate (URALV) per berth and scenario, single-crane calls | `simulation/tek_vinc_hesap.py` | `*_uralv_single_crane.csv` |
+| Tables 2–4: ALV workload ratio (URALV) per berth and scenario, single-crane calls | `simulation/tek_vinc_hesap.py` | `*_uralv_single_crane.csv` |
 | Section 7.1: comparison with the FlexTerm results of the doctoral thesis, all calls | `simulation/tez_yontemi_karsilastirma.py` | `thesis_comparison_all_calls.csv` |
 | Table 6: optimum yard layout per angle interval | `yard_optimization/tez_parametreleri_tablo6.py` | `table6_yard_ground_slots_per_block.csv` |
 | Tables 7–9 and A.1: fuel, energy and emissions per TEU, conventional system vs. ALV, TtW and WtW | `energy/energy_model.py` | `energy_by_operation.csv`, `energy_by_berth.csv` |
 
-Archived on Zenodo (all versions): [doi:10.5281/zenodo.25277697](https://doi.org/10.5281/zenodo.25277697). Release v1.0.1 uses the 112 kWh battery of the Kalmar TX12 tractor (v1.0.0 used 150 kWh).
+[Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25277697)
+
+**Release v1.0.2** corrects braking at the destination and updates the reference
+values for the single-crane scenarios, the thesis comparison and the energy model.
+This version uses the same anonymized data and 112 kWh TX12 battery as v1.0.1.
+The yard model is unchanged. Scenario 9 uses published dual-crane results from
+the thesis and is outside the simulation runs.
 
 ## Quick start
 
@@ -21,17 +26,23 @@ python -m venv .venv
 pip install -r requirements.txt
 python reproduce.py             # about 10 s, plus a few minutes for Table 6
 python reproduce.py --no-yard   # skip the Table 6 search
+python checks/stop_check.py      # run the motion and Equation (4) checks
 ```
 
 `reproduce.py` writes the tables to `results/`, compares every value with the article
 (`expected/article_tables.json`) and ends with `All reproduced values match the article.`
 It exits with status 1 and lists the differing cells otherwise.
 
+The optional command `python checks/stop_check.py results/stop_checks.csv` also writes
+the stopping distances for the reference rule after the results directory exists.
+Run the checks with Python assertions enabled.
+
 ## Repository layout
 
 ```
 simulation/
   run_simulation_json_batches.py   discrete-event model (SimPy) of ALVs serving a mobile harbour crane
+  route_motion.py                 shared solver for travel time and braking
   Sim23.py, sim_animation.py       the same model with an interactive PyQt5 interface (optional)
   tez_yontemi_karsilastirma.py     scenario runner: all recorded calls, compared with the thesis
   tek_vinc_hesap.py                scenario runner: single-crane calls (Tables 2-4)
@@ -42,7 +53,7 @@ yard_optimization/
   konteyner_optimizer_v3.py        angled yard layout: container count and constrained search (Eqs. 7-17)
   tez_parametreleri_tablo6.py      Table 6 for a given yard length and row spacing
 expected/
-  article_tables.json              values printed in the article (Tables 2-4 and 6)
+  article_tables.json              reference values for Tables 2-4, 6-9 and A.1
   thesis_printed_uralv.json        values printed in the doctoral thesis (Tables 8.1-8.3)
 energy/
   energy_model.py                  ALV energy from the simulated work of each call; conventional fuel; TtW and WtW
@@ -58,7 +69,10 @@ Identifiers and comments inside the model code are partly in Turkish (for exampl
 
 The port data are the container handling records of Bandirma Port, berths 5–8,
 2021–2022. Only the fields the model needs are published; vessel names, agents and
-voyage numbers are removed. The raw spreadsheet of the terminal operator is not public.
+voyage numbers are removed. The terminal operator's raw spreadsheet is private.
+Combined calls are published as berth averages. The individual combined-call
+peak count (4 of 29 single-crane calls in Scenario 1) requires the original
+call-level records and cannot be recovered from those averages.
 
 `recorded_operation_batches*.json`
 
@@ -101,16 +115,24 @@ slower handling, travel speed); the changes are defined in
   and ±0.01° in α.
 - **Energy (Tables 7–9, A.1)** uses all recorded calls (101.15 h loading, 46.15 h unloading)
   and the four berth-average combined calls (34.28 h); see the energy model below.
-- **Braking on the last segment.** When an ALV stops at the end of a route, the model
-  adds the full braking time of that segment even if the braking distance is longer than
-  the segment. In 39 of 128 berth–scenario routes this happens on the last segment; it
-  makes the model slightly conservative (ALV busy time 1.6–2.9% above FlexTerm in
-  Scenario 1).
+- **Stopping distance.** The solver works backward from the destination. At each
+  boundary it limits speed to √(2bR), where b is the positive braking magnitude
+  and R is the remaining distance in metres. The vehicle can begin braking
+  several segments before the stop. For intermediate limits, the reference
+  rule (`flexsim`) starts slowing on entry, so speed may temporarily exceed a
+  lower limit. The alternative (`anticipate`) applies the limit before entry.
+  The checks cover 128 combinations of route, direction and scenario per rule.
+- **Working time (Equation 4).** A phase with N cycles includes N laden trips,
+  N − 1 empty returns and N pick-up and set-down pairs. Travel time already
+  includes all of these trips. Tables 2–4 add six minutes of charging for each
+  complete 45 minutes of work. Combined calls sum the work of both phases
+  before adding charging. The `workload_pct` field in the energy CSVs is
+  100 × B/T, the busy-time percentage in Table A.1. It excludes charging and waiting.
 
 ## Energy model (Section 10, Tables 7–9 and A.1)
 
-The ALV draws power only while it works, so `energy/energy_model.py` takes the ALV energy
-from the simulated work of each recorded call rather than from the whole operation time:
+In the central case, idle power is zero. The energy model uses the following
+equations for battery and grid energy.
 
 ```
 E_battery = P_ALV · B + P_idle · (n_ALV · T − B)        E_grid = E_battery / η_charge
@@ -118,8 +140,8 @@ E_battery = P_ALV · B + P_idle · (n_ALV · T − B)        E_grid = E_battery 
 
 where *B* is the ALV busy time of the call (pick-up, set-down, laden and empty travel,
 Scenario 1), *T* the recorded net operation time and *n_ALV* = ⌈*B*/*T*⌉ the number of ALVs
-the call needs. Because the energy follows the work, it does not depend on how the work
-is shared between ALVs. The conventional system keeps the article's method. Results are
+the call needs. With zero idle power and no interference, the battery energy
+depends only on total working time. The conventional system keeps the article's method. Results are
 given per TEU, tank-to-wheel and well-to-wheel, for central inputs and for low/high cases
 that bound the ratios. Inputs and sources (`energy/parameters.json`):
 
@@ -134,5 +156,5 @@ that bound the ratios. Inputs and sources (`energy/parameters.json`):
 
 ## Licence and citation
 
-Code: MIT (see `LICENSE`). Data: CC BY 4.0. Please cite the article; citation metadata is
+Code: MIT (see `LICENSE`). Data: CC BY 4.0. Please cite the article using the metadata
 in `CITATION.cff`.

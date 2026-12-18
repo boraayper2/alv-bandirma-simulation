@@ -8,6 +8,7 @@ from enum import Enum
 from pathlib import Path
 
 import simpy
+from route_motion import exit_caps, segment_time
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -157,35 +158,8 @@ class Forklift:
         }
 
     def compute_segment_time(self, distance, v_in, v_allowed, v_out_target, acc, dec):
-        distance = max(float(distance), 0.0)
-        v_in = max(float(v_in), 0.0)
-        v_allowed = max(float(v_allowed), 0.0)
-        v_out_target = max(float(v_out_target), 0.0)
-        acc = max(float(acc), 1e-9)
-        dec = max(float(dec), 1e-9)
-        if distance <= 0:
-            return 0.0, v_in
-        peak_square = (
-            2.0 * distance * acc * dec
-            + dec * v_in ** 2
-            + acc * v_out_target ** 2
-        ) / (acc + dec)
-        v_peak_reachable = math.sqrt(max(peak_square, 0.0))
-        v_peak = min(v_peak_reachable, v_allowed)
-        v_out_eff = min(v_out_target, v_peak)
-        d_acc = max((v_peak ** 2 - v_in ** 2) / (2.0 * acc), 0.0)
-        d_dec = max((v_peak ** 2 - v_out_eff ** 2) / (2.0 * dec), 0.0)
-        d_const = max(distance - d_acc - d_dec, 0.0)
-        t_acc = max((v_peak - v_in) / acc, 0.0)
-        t_dec = max((v_peak - v_out_eff) / dec, 0.0)
-        t_const = d_const / v_peak if v_peak > 1e-9 else 0.0
-        total_t = t_acc + t_const + t_dec
-        d_remaining = max(distance - d_acc - d_const, 0.0)
-        if d_dec <= d_remaining + 1e-9:
-            v_end = v_out_eff
-        else:
-            v_end = math.sqrt(max(v_peak ** 2 - 2.0 * dec * d_remaining, 0.0))
-        return total_t, v_end
+        """v_out_target is the planned boundary cap, not the next posted limit."""
+        return segment_time(distance, v_in, v_allowed, v_out_target, acc, dec)
 
     def consume_work_time(self, duration):
         self.work_time_remaining -= duration
@@ -206,22 +180,16 @@ class Forklift:
 
     def travel_route(self, route, loaded):
         motion = self.get_motion_params(loaded)
+        caps = exit_caps(route, loaded, motion, self.params.get("kinematics", "anticipate"))
         travel_state = VehicleState.LADEN_TRAVEL if loaded else VehicleState.EMPTY_TRAVEL
         self.set_state(travel_state)
         for local_index, segment in enumerate(route):
             current_limit = min(segment.speed_limit(loaded), motion["max_speed"])
-            if local_index < len(route) - 1:
-                next_limit = min(
-                    route[local_index + 1].speed_limit(loaded),
-                    motion["max_speed"],
-                )
-            else:
-                next_limit = 0.0
             travel_time, v_end = self.compute_segment_time(
                 segment.distance,
                 self.speed,
                 current_limit,
-                next_limit,
+                caps[local_index],
                 motion["acc"],
                 motion["dec"],
             )
@@ -232,11 +200,11 @@ class Forklift:
                 self.distance_laden += segment.distance
             else:
                 self.distance_empty += segment.distance
-            if self.work_time_remaining <= 0:
-                self.speed = 0.0
+            if self.work_time_remaining <= 0 and self.speed == 0.0:
                 yield self.env.process(self.charge_if_needed())
                 self.set_state(travel_state)
-        self.speed = 0.0
+        if self.speed > 1e-7:
+            raise ValueError("Route ended before the ALV could stop")
 
     def cycle_process(self, num_containers):
         self.set_state(VehicleState.IDLE)
@@ -361,10 +329,7 @@ def run_headless(
         crane._fl_done_time = env.now
 
     env.process(wait_end())
-    try:
-        env.run()
-    except Exception:
-        pass
+    env.run()
     return forklift.get_statistics(), crane.get_statistics()
 
 

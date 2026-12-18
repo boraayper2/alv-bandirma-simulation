@@ -64,7 +64,7 @@ def tables_2_to_4() -> None:
 def thesis_comparison() -> None:
     run(SIM / "tez_yontemi_karsilastirma.py")
     res = json.loads((SIM / "tez_yontemi_sonuclari.json").read_text(encoding="utf-8"))["makale"]
-    rows, article = [], {"loading": 1.10, "discharge": 2.15, "mixed": 1.55}
+    rows, article = [], {"loading": 1.04, "discharge": 1.87, "mixed": 1.34}
     for op in OPS:
         diffs = [res[op][b][i] - THESIS[op][b][i] for b in BERTHS for i in range(8)]
         mae = statistics.mean(abs(d) for d in diffs)
