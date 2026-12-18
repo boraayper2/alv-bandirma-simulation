@@ -133,43 +133,43 @@
   },
   {
    "interval": "5-10",
-   "angle": 5.0,
-   "containers": 126
-  },
-  {
-   "interval": "10-15",
-   "angle": 10.0,
+   "angle": 7.35,
    "containers": 124
   },
   {
+   "interval": "10-15",
+   "angle": 11.1,
+   "containers": 122
+  },
+  {
    "interval": "15-20",
-   "angle": 16.7,
-   "containers": 140
+   "angle": 16.8,
+   "containers": 139
   },
   {
    "interval": "20-25",
-   "angle": 20.5,
-   "containers": 137
+   "angle": 20.2,
+   "containers": 136
   },
   {
    "interval": "25-30",
-   "angle": 27.45,
+   "angle": 27.8,
    "containers": 140
   },
   {
    "interval": "30-35",
-   "angle": 30.25,
-   "containers": 136
+   "angle": 30.0,
+   "containers": 135
   },
   {
    "interval": "35-40",
-   "angle": 35.55,
+   "angle": 35.6,
    "containers": 137
   },
   {
    "interval": "40-45",
-   "angle": 40.2,
-   "containers": 140
+   "angle": 40.3,
+   "containers": 139
   }
  ],
  "tables_7_to_9": {

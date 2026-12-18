@@ -3,7 +3,8 @@
 Değişkenler
   RIHTIM_BOYU   : saha uzunluğu Lf (makale/Excel 200 m, tez metni 295 m)
   sıra aralığı  : dik doğrultuda konteyner sırası merkezleri arası
-                  makale/Excel: 4.2 m (VBA 42/cos α/2, ek pay yok)
+                  makale (v1.0.4+): 4.22 m, her yanda 0.50 m açıklık (5.0 m ALV, 2.44 m konteyner)
+                  tez Excel/VBA: 4.2 m (VBA 42/cos α/2, ek pay yok)
                   tez Denk. 7.10: Wv + 2S + Wc = 5.0 + 1.4 + 2.438 = 8.838 m (6.4 m şerit)
 Kullanım: python tez_parametreleri_tablo6.py <Lf> <sıra_aralığı> [pencere_m]
 Çıktı:    tablo6_Lf<Lf>_D<aralık>.json

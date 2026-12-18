@@ -130,8 +130,8 @@ def energy() -> None:
 
 
 def table_6() -> None:
-    run(YARD / "tez_parametreleri_tablo6.py", "200", "4.2")
-    res = json.loads((YARD / "tablo6_Lf200_D4.2.json").read_text(encoding="utf-8"))
+    run(YARD / "tez_parametreleri_tablo6.py", "200", "4.22")
+    res = json.loads((YARD / "tablo6_Lf200_D4.22.json").read_text(encoding="utf-8"))
     rows = []
     for r, e in zip(res, EXP["table6"]):
         rows.append([r["aralik"], f"{r['alfa']:.2f}", r["N"], f"{r['a']:.3f}", f"{r['b']:.3f}", f"{r['x']:.3f}"])

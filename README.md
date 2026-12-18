@@ -13,10 +13,13 @@ Traditional Container Handling Operations* (B. Ayper). This release reproduces t
 
 [Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25277697)
 
-**Release v1.0.3** adds Scenario 9 (one ALV serving two cranes, Table 5) to the
-simulation runs. Scenarios 1–8, the thesis comparison, the energy model and the
-yard model give the same results as v1.0.2, which corrected braking at the
-destination. The data are the same anonymized records as in v1.0.1 and v1.0.2.
+**Release v1.0.4** widens the yard row spacing for Table 6 from 4.2 m to 4.22 m
+(centre to centre), which leaves a nominal clearance of 0.50 m per side between a
+5.0 m ALV and the neighbouring 2.44 m containers. The highest count stays at 140
+ground slots per block, now reached only at 27.80°. Scenarios 1–9, the thesis
+comparison and the energy model give the same results as v1.0.3, which added
+Scenario 9 (one ALV serving two cranes, Table 5). The data are the same anonymized
+records as in v1.0.1–v1.0.3.
 
 ## Quick start
 
@@ -124,7 +127,8 @@ run without charging.
 - **Table 6** reports ground slots in one of the four identical yard blocks. Because the
   container count is an integer step function of the layout, the search keeps, for each
   angle interval, the highest count that survives perturbations of 2 cm in *a* and *x*
-  and ±0.01° in α.
+  and ±0.01° in α. Rows are 4.22 m apart; the thesis workbook used 4.2 m, and
+  `python yard_optimization/tez_parametreleri_tablo6.py 200 4.2` reproduces its table.
 - **Energy (Tables 7–9, A.1)** uses all recorded calls (101.15 h loading, 46.15 h unloading)
   and the four berth-average combined calls (34.28 h); see the energy model below.
 - **Stopping distance.** The solver works backward from the destination. At each
