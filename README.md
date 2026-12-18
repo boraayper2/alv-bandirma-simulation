@@ -7,16 +7,16 @@ Traditional Container Handling Operations* (B. Ayper). This release reproduces t
 |---|---|---|
 | Tables 2–4: ALV workload ratio (URALV) per berth and scenario, single-crane calls | `simulation/tek_vinc_hesap.py` | `*_uralv_single_crane.csv` |
 | Section 7.1: comparison with the FlexTerm results of the doctoral thesis, all calls | `simulation/tez_yontemi_karsilastirma.py` | `thesis_comparison_all_calls.csv` |
+| Table 5 and Section 7.1: Scenario 9, one ALV serving two cranes | `simulation/senaryo9.py` | `table5_dual_crane.csv`, `scenario9_thesis_check.csv` |
 | Table 6: optimum yard layout per angle interval | `yard_optimization/tez_parametreleri_tablo6.py` | `table6_yard_ground_slots_per_block.csv` |
 | Tables 7–9 and A.1: fuel, energy and emissions per TEU, conventional system vs. ALV, TtW and WtW | `energy/energy_model.py` | `energy_by_operation.csv`, `energy_by_berth.csv` |
 
 [Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25277697)
 
-**Release v1.0.2** corrects braking at the destination and updates the reference
-values for the single-crane scenarios, the thesis comparison and the energy model.
-This version uses the same anonymized data and 112 kWh TX12 battery as v1.0.1.
-The yard model is unchanged. Scenario 9 uses published dual-crane results from
-the thesis and is outside the simulation runs.
+**Release v1.0.3** adds Scenario 9 (one ALV serving two cranes, Table 5) to the
+simulation runs. Scenarios 1–8, the thesis comparison, the energy model and the
+yard model give the same results as v1.0.2, which corrected braking at the
+destination. The data are the same anonymized records as in v1.0.1 and v1.0.2.
 
 ## Quick start
 
@@ -46,6 +46,7 @@ simulation/
   Sim23.py, sim_animation.py       the same model with an interactive PyQt5 interface (optional)
   tez_yontemi_karsilastirma.py     scenario runner: all recorded calls, compared with the thesis
   tek_vinc_hesap.py                scenario runner: single-crane calls (Tables 2-4)
+  senaryo9.py                      Scenario 9: one ALV and two cranes sharing one buffer (Table 5)
   all_configs.json                 vehicle, crane, battery and route settings per berth (Scenario 1)
   recorded_operation_batches.json          recorded calls, all
   recorded_operation_batches_tek_vinc.json recorded calls, single-crane subset
@@ -53,8 +54,8 @@ yard_optimization/
   konteyner_optimizer_v3.py        angled yard layout: container count and constrained search (Eqs. 7-17)
   tez_parametreleri_tablo6.py      Table 6 for a given yard length and row spacing
 expected/
-  article_tables.json              reference values for Tables 2-4, 6-9 and A.1
-  thesis_printed_uralv.json        values printed in the doctoral thesis (Tables 8.1-8.3)
+  article_tables.json              reference values for Tables 2-9 and A.1
+  thesis_printed_uralv.json        values printed in the doctoral thesis (Tables 8.1-8.4)
 energy/
   energy_model.py                  ALV energy from the simulated work of each call; conventional fuel; TtW and WtW
   parameters.json                  energy inputs, each with its source
@@ -106,6 +107,17 @@ Scenario 1 uses the settings above. Scenarios 2–8 change one parameter group e
 slower handling, travel speed); the changes are defined in
 `apply_loading_scenario` and `apply_discharge_scenario` of
 `run_simulation_json_batches.py` and described in Section 8 of the article.
+
+Scenario 9 (`senaryo9.py`) adds a second crane to loading. As in the four
+dual-crane FlexTerm models of the thesis, the ALV delivers to one two-container
+buffer that releases containers to the two cranes in turn; each crane needs 190 s
+per container. Each berth uses its average single-crane loading call (54, 64, 65
+and 66 TEU). Charging stops the ALV during the run, and the operation ends when
+both cranes have finished the last container. Table 5 reports the resulting
+reduction of the recorded net duration and the share of time the cranes are busy.
+For Section 7.1 the script also applies the thesis measures to all loading calls:
+one minus the ALV workload ratio, and crane rates read when the ALV finishes in a
+run without charging.
 
 ## Modelling notes
 

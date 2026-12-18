@@ -1,5 +1,5 @@
 {
- "_description": "URALV (%) of Scenarios 1-8 printed in the doctoral thesis (Ayper, 2026), Tables 8.1-8.3, all recorded calls.",
+ "_description": "URALV (%) of Scenarios 1-8 printed in the doctoral thesis (Ayper, 2026), Tables 8.1-8.3, all recorded calls; Scenario 9 from Table 8.4.",
  "loading": {
   "5": [
    59.79,
@@ -125,5 +125,24 @@
    72.13,
    63.87
   ]
+ },
+ "scenario9": {
+  "_description": "Scenario 9 (dual crane, loading, all calls) printed in the thesis, Table 8.4: NOD time improvement and average crane handling rate (%)",
+  "5": {
+   "improvement": 39.5,
+   "crane_rate": 82.4
+  },
+  "6": {
+   "improvement": 40.35,
+   "crane_rate": 94.35
+  },
+  "7": {
+   "improvement": 29.13,
+   "crane_rate": 82.6
+  },
+  "8": {
+   "improvement": 19.25,
+   "crane_rate": 69.1
+  }
  }
 }

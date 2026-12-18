@@ -1,7 +1,7 @@
 """Reproduce the numerical results of the article from the published data.
 
-    python reproduce.py            # Tables 2-4, thesis comparison, Tables 7-9 and A.1
-                                   # (energy model in energy/), Table 6
+    python reproduce.py            # Tables 2-4, thesis comparison, Table 5 (Scenario 9),
+                                   # Tables 7-9 and A.1 (energy model in energy/), Table 6
     python reproduce.py --no-yard  # skip the yard search (Table 6), which takes a few minutes
 
 Results are written to results/ as CSV files and compared with the values printed in
@@ -74,6 +74,35 @@ def thesis_comparison() -> None:
     write_csv("thesis_comparison_all_calls.csv", ["operation", "mean_abs_diff_pp", "max_abs_diff_pp"], rows)
 
 
+def table_5() -> None:
+    """Scenario 9: one ALV and two cranes (simulation/senaryo9.py)."""
+    run(SIM / "senaryo9.py")
+    res = json.loads((SIM / "senaryo9_sonuclari.json").read_text(encoding="utf-8"))
+    rows = []
+    for b in BERTHS:
+        r, e = res["makale"][b], EXP["table5"][b]
+        rows.append([b, r["teu"], f"{r['recorded_h']:.4f}", f"{r['cranes_done_s'] / 3600:.4f}",
+                     f"{r['improvement_pct']:.2f}", f"{r['crane_rate_pct']:.2f}"])
+        check(f"Table 5 berth {b} improvement", round(r["improvement_pct"], 2), e["improvement"], 0.0051)
+        check(f"Table 5 berth {b} crane rate", round(r["crane_rate_pct"], 2), e["crane_rate"], 0.0051)
+    write_csv("table5_dual_crane.csv", ["berth", "teu", "recorded_h", "cranes_done_h",
+                                         "improvement_pct", "crane_rate_pct"], rows)
+    rows, diff = [], {"improvement": [], "crane_rate": []}
+    for b in BERTHS:
+        r, t = res["tez_olcusu"][b], THESIS["scenario9"][b]
+        got = {"improvement": r["improvement_pct"], "crane_rate": r["crane_rate_at_alv_end_pct"]}
+        for k in diff:
+            diff[k].append(abs(got[k] - t[k]))
+        rows.append([b, r["teu"], f"{got['improvement']:.2f}", t["improvement"],
+                     f"{got['crane_rate']:.2f}", t["crane_rate"]])
+    for k, want in EXP["table5"]["thesis_check_max_abs_diff"].items():
+        check(f"Section 7.1 Scenario 9 max difference {k}", round(max(diff[k]), 2), want, 0.0051)
+    write_csv("scenario9_thesis_check.csv", ["berth", "teu", "improvement_pct", "thesis_improvement_pct",
+                                             "crane_rate_at_alv_end_pct", "thesis_crane_rate_pct"], rows)
+    print(f"Table 5: 4 berths written; thesis check max differences "
+          f"{max(diff['improvement']):.2f} / {max(diff['crane_rate']):.2f} points")
+
+
 def energy() -> None:
     """Tables 7-9 and Appendix A: workload-based energy model (energy/energy_model.py)."""
     run(ROOT / "energy" / "energy_model.py")
@@ -115,6 +144,7 @@ def table_6() -> None:
 if __name__ == "__main__":
     thesis_comparison()   # also writes tez_yontemi_sonuclari.json, read by tek_vinc_hesap.py
     tables_2_to_4()
+    table_5()
     energy()
     if "--no-yard" not in sys.argv:
         table_6()

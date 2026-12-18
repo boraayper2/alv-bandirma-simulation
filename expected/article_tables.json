@@ -361,5 +361,28 @@
    "energy_ratio_ttw": 5.56,
    "emission_ratio_wtw": 3.26
   }
- ]
+ ],
+ "table5": {
+  "_description": "Table 5, Scenario 9: average single-crane loading call per berth, improvement of the time both cranes finish over the recorded net duration, and crane handling rate (%)",
+  "5": {
+   "improvement": 42.96,
+   "crane_rate": 72.13
+  },
+  "6": {
+   "improvement": 38.7,
+   "crane_rate": 83.14
+  },
+  "7": {
+   "improvement": 24.53,
+   "crane_rate": 73.68
+  },
+  "8": {
+   "improvement": 18.75,
+   "crane_rate": 61.39
+  },
+  "thesis_check_max_abs_diff": {
+   "improvement": 1.01,
+   "crane_rate": 1.82
+  }
+ }
 }
